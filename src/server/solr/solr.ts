@@ -293,7 +293,7 @@ export async function getMainRecordTitlesForEdition(
   const mainRecordUri = mainRecordUriForUntitledEdition(edition);
   if (!mainRecordUri) return undefined;
 
-  const searchResult = await solr.searchOperation
+  const searchResult = await new SolrClient().searchOperation
     .prepareSelect(config.solr.coreName)
     .for(new LuceneQuery())
     .filter(new SearchFilter("id").equals(mainRecordUri))
@@ -309,7 +309,7 @@ export async function getMainRecordTitlesForEdition(
 // Queue upserts replace the whole Solr document. Keep codes from the last
 // indexed quality report until the next reindex refreshes them.
 export async function getIndexedQualityErrorCodes(uri: string): Promise<string[] | undefined> {
-  const searchResult = await solr.searchOperation
+  const searchResult = await new SolrClient().searchOperation
     .prepareSelect(config.solr.coreName)
     .for(new LuceneQuery())
     .filter(new SearchFilter("id").equals(uri))
